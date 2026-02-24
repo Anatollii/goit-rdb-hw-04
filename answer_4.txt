@@ -1,0 +1,13 @@
+-- 4.2 
+SELECT COUNT(*) AS rows_cnt_left
+FROM order_details od 
+INNER JOIN orders o ON o.id = od.order_id
+LEFT JOIN customers cust ON cust.id = o.customer_id
+INNER JOIN products p ON p.id = od.product_id
+INNER JOIN categories cat ON cat.id = p.category_id
+LEFT JOIN employees e ON e.employee_id = o.employee_id
+INNER JOIN shippers sh ON sh.id = o.shipper_id
+INNER JOIN suppliers sup ON sup.id = p.supplier_id;
+
+Після заміни INNER JOIN на LEFT JOIN для таблиць customers та employees кількість рядків не змінилася (596). Це означає, що для всіх записів, які потрапили у вибірку, існують відповідні записи у customers (за customer_id) та employees (за employee_id).
+
